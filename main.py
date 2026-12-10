@@ -1,19 +1,32 @@
-"""Write the DIY fragrance recipe entry to entry.txt."""
-
 import os
 from pathlib import Path
 
-ENTRY = """SAUVAGE AT HOME — original inspired-by DIY EDP, 30 g batch, 15% w/w
-Materials (0.01 g scale): TOP Calabrian bergamot FCF oil 1.80 g; HEART lavender oil 0.90 g, Sichuan pepper oil 0.45 g, star anise oil 0.18 g; BASE ambroxan 0.90 g, vanilla absolute 0.27 g. Concentrate 4.50 g + perfumer's ethanol 96% 25.50 g. Amber glass bottle and spray.
-Mix in order: 1) Ambroxan + vanilla in bottle with ~12 g ethanol; swirl in a warm (not hot) water bath until fully dissolved — ambroxan is slow, be patient. 2) Add lavender, Sichuan pepper, star anise; swirl. 3) Bergamot last, then remaining ethanol; cap, shake 1 minute.
-Macerate sealed 3–4 weeks, cool and dark, shaking daily in week 1. Chill 24 hours, coffee-filter into the spray, rest 3 more days. Dilution: 4.50 g concentrate in 30 g total = 15% EDP — sparkling bergamot, peppery lavender-anise heart, dry mineral ambroxan softened by vanilla.
-Safety first: patch-test inner elbow and wait 24 hours; stop if irritated. Ethanol is flammable: ventilate, no flames or sparks, never heat over fire. Keep from eyes, children and pets. FCF bergamot lowers phototoxicity risk; still avoid sun on sprayed skin. Label ingredients/date; store cool, dark, upright.
-"""
+ENTRY = (
+    "SAUVAGE-INSPIRED DIY EDP (original, not Dior's formula) - 10 g, 20%\n"
+    "Weigh (0.01 g scale) concentrate 2.00 g: Calabrian bergamot FCF 0.70 g; "
+    "ambroxan 0.50 g; lavender oil 0.30 g; Sichuan pepper oil 0.20 g; "
+    "star anise oil 0.06 g; vanilla absolute 0.24 g. "
+    "Plus perfumer's alcohol 96% 8.00 g.\n"
+    "Mix: put ambroxan+vanilla in a clean glass bottle with half the alcohol; "
+    "warm in a 40C water bath, swirling until dissolved. Cool. "
+    "Add lavender, Sichuan pepper, star anise, then bergamot last; "
+    "top up with remaining alcohol. Cap, shake 1 minute.\n"
+    "Macerate 2-4 weeks cool and dark, shaking daily for week 1. "
+    "If cloudy, chill overnight and coffee-filter. "
+    "Bottle in a sprayer, label with date; rest 48 hours. "
+    "Final: 20% EDP by weight. Test on a blotter, spray 1-2 times: "
+    "bright bergamot, pepper/anise over lavender, "
+    "warm mineral ambroxan-vanilla drydown.\n"
+    "Safety: patch-test 24 h; stop if irritated. "
+    "Flammable - no flame/heat; keep from eyes, children, broken skin. "
+    "May stain pale fabric."
+)
 
-def main() -> None:
-    out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or Path.cwd())
-    out.mkdir(parents=True, exist_ok=True)
-    (out / "entry.txt").write_text(ENTRY, encoding="utf-8", newline="\n")
+
+def main():
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or Path.cwd())
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
