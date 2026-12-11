@@ -1,32 +1,35 @@
 import os
-from pathlib import Path
 
-ENTRY = (
-    "SAUVAGE-INSPIRED DIY EDP (original, not Dior's formula) - 10 g, 20%\n"
-    "Weigh (0.01 g scale) concentrate 2.00 g: Calabrian bergamot FCF 0.70 g; "
-    "ambroxan 0.50 g; lavender oil 0.30 g; Sichuan pepper oil 0.20 g; "
-    "star anise oil 0.06 g; vanilla absolute 0.24 g. "
-    "Plus perfumer's alcohol 96% 8.00 g.\n"
-    "Mix: put ambroxan+vanilla in a clean glass bottle with half the alcohol; "
-    "warm in a 40C water bath, swirling until dissolved. Cool. "
-    "Add lavender, Sichuan pepper, star anise, then bergamot last; "
-    "top up with remaining alcohol. Cap, shake 1 minute.\n"
-    "Macerate 2-4 weeks cool and dark, shaking daily for week 1. "
-    "If cloudy, chill overnight and coffee-filter. "
-    "Bottle in a sprayer, label with date; rest 48 hours. "
-    "Final: 20% EDP by weight. Test on a blotter, spray 1-2 times: "
-    "bright bergamot, pepper/anise over lavender, "
-    "warm mineral ambroxan-vanilla drydown.\n"
-    "Safety: patch-test 24 h; stop if irritated. "
-    "Flammable - no flame/heat; keep from eyes, children, broken skin. "
-    "May stain pale fabric."
+HEAD = "Sauvage-inspired DIY EDP, 30ml at 18%: concentrate 5.40ml + perfumer's alcohol 24.60ml. "
+TOP = "TOP: bergamot FCF 1.62ml (30% of concentrate). "
+HEART = "HEART: lavender 0.81ml (15%), Sichuan pepper 0.27ml (5%), star anise 0.27ml (5%). "
+BASE = "BASE: ambroxan 10% in DPG 1.89ml (35%), vanilla absolute 10% 0.54ml (10%). "
+METHOD = (
+    "Method: in a clean glass vial add base, then heart, then top; swirl 30 seconds, "
+    "cap, rest concentrate 48h in darkness. Add alcohol in 3 pours, swirling 10 seconds "
+    "each; transfer to amber spray bottle. "
+)
+MACERATE = (
+    "Macerate 4 weeks at 18-22°C away from light: shake gently daily in week 1, then "
+    "twice weekly. Rest 48h, coffee-filter only if cloudy, then rest 24h before first spray. "
+    "Expect bright bergamot, peppery lavender-anise heart, dry ambroxan-vanilla trail. "
+)
+SAFETY = (
+    "Safety: use FCF bergamot only; wear gloves, ventilate, no flames—alcohol is flammable. "
+    "Patch-test 1 spray on inner elbow and wait 24h; stop if irritated. "
+    "Store upright, cool and dark, away from children; external use only."
 )
 
 
+def build_entry():
+    return HEAD + TOP + HEART + BASE + METHOD + MACERATE + SAFETY
+
+
 def main():
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or Path.cwd())
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
+    out_dir = os.environ["MAKEFUN_OUTPUT_DIR"]
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
+        fh.write(build_entry() + "\n")
 
 
 if __name__ == "__main__":
